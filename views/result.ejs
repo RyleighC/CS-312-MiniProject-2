@@ -1,0 +1,98 @@
+<%- include('partials/head') %>
+
+<main class="flex flex-col min-h-screen">
+  <div class="flex-1 px-4 py-8 sm:py-12">
+    <div class="max-w-2xl mx-auto">
+      <a href="/" class="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-sky-300 transition-colors mb-8">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+        </svg>
+        Search another location
+      </a>
+
+      <header class="mb-8">
+        <h1 class="text-3xl sm:text-4xl font-bold text-white mb-1"><%= location %></h1>
+        <p class="text-slate-400">Weather forecast</p>
+      </header>
+
+      <!-- Rain verdict -->
+      <section class="mb-6 rounded-2xl overflow-hidden border <%= tomorrow.willRain ? 'border-blue-400/40 bg-blue-500/10' : 'border-amber-400/40 bg-amber-500/10' %> p-6 sm:p-8">
+        <div class="flex items-start gap-4">
+          <div class="shrink-0 w-14 h-14 rounded-xl flex items-center justify-center <%= tomorrow.willRain ? 'bg-blue-500/20' : 'bg-amber-500/20' %>">
+            <% if (tomorrow.willRain) { %>
+              <svg class="w-8 h-8 text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.25 15a4.5 4.5 0 004.5 4.5H18a3.75 3.75 0 001.332-7.257 3 3 0 00-3.758-3.848 5.25 5.25 0 00-10.233 2.33A4.502 4.502 0 002.25 15z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 19v-2m4 2v-4m4 4v-2"/>
+              </svg>
+            <% } else { %>
+              <svg class="w-8 h-8 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/>
+              </svg>
+            <% } %>
+          </div>
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold <%= tomorrow.willRain ? 'text-blue-200' : 'text-amber-200' %> mb-1">
+              <%= tomorrow.willRain ? "Yes — bring an umbrella!" : "No rain expected tomorrow" %>
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base">
+              <%= tomorrow.description %> · <%= tomorrow.rainChance %>% chance of rain · <%= tomorrow.precipitation %> <%= units.precipitation %> expected
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div class="grid sm:grid-cols-2 gap-4 mb-6">
+        <!-- Current conditions -->
+        <section class="bg-white/5 backdrop-blur-lg border border-white/10 rounded-2xl p-6">
+          <h3 class="text-sm font-medium text-slate-400 uppercase tracking-wider mb-4">Right now</h3>
+          <p class="text-4xl font-bold text-white mb-1"><%= Math.round(current.temperature) %><%= units.temperature %></p>
+          <p class="text-slate-300 mb-4"><%= current.description %></p>
+          <dl class="grid grid-cols-2 gap-3 text-sm">
+            <div>
+              <dt class="text-slate-500">Humidity</dt>
+              <dd class="text-white font-medium"><%= current.humidity %>%</dd>
+            </div>
+            <div>
+              <dt class="text-slate-500">Wind</dt>
+              <dd class="text-white font-medium"><%= Math.round(current.windSpeed) %> <%= units.wind %></dd>
+            </div>
+          </dl>
+        </section>
+
+        <!-- Tomorrow -->
+        <section class="bg-white/5 backdrop-blur-lg border border-white/10 rounded-2xl p-6">
+          <h3 class="text-sm font-medium text-slate-400 uppercase tracking-wider mb-4">Tomorrow</h3>
+          <p class="text-slate-400 text-sm mb-2"><%= tomorrow.date %></p>
+          <p class="text-3xl font-bold text-white mb-1">
+            <span class="text-sky-300"><%= Math.round(tomorrow.tempMax) %><%= units.temperature %></span>
+            <span class="text-slate-500 text-xl font-normal"> / </span>
+            <span class="text-slate-400"><%= Math.round(tomorrow.tempMin) %><%= units.temperature %></span>
+          </p>
+          <p class="text-slate-300"><%= tomorrow.description %></p>
+        </section>
+      </div>
+
+      <!-- Search again -->
+      <section class="bg-white/5 backdrop-blur-lg border border-white/10 rounded-2xl p-6">
+        <h3 class="text-sm font-medium text-slate-400 mb-3">Try another city</h3>
+        <form action="/weather" method="POST" class="flex flex-col sm:flex-row gap-3">
+          <input
+            type="text"
+            name="location"
+            placeholder="Enter a city name"
+            required
+            class="flex-1 rounded-xl bg-slate-800/60 border border-slate-600/50 px-4 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent"
+          >
+          <button
+            type="submit"
+            class="rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-semibold py-2.5 px-6 transition-colors whitespace-nowrap"
+          >
+            Search
+          </button>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <%- include('partials/footer') %>
+</main>

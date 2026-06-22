@@ -1,0 +1,22 @@
+{
+  "name": "skynet",
+  "version": "1.0.0",
+  "description": "Skynet — a weather app that tells you if it will rain tomorrow",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node app.js",
+    "build:css": "tailwindcss -i ./src/input.css -o ./public/css/styles.css --minify",
+    "watch:css": "tailwindcss -i ./src/input.css -o ./public/css/styles.css --watch"
+  },
+  "keywords": ["weather", "express", "ejs"],
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.7.9",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

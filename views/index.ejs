@@ -1,0 +1,55 @@
+<%- include('partials/head') %>
+
+<main class="flex flex-col min-h-screen">
+  <div class="flex-1 flex items-center justify-center px-4 py-12">
+    <div class="w-full max-w-lg">
+      <div class="text-center mb-10">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-sky-500/20 border border-sky-400/30 mb-6">
+          <svg class="w-8 h-8 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.25 15a4.5 4.5 0 004.5 4.5H18a3.75 3.75 0 001.332-7.257 3 3 0 00-3.758-3.848 5.25 5.25 0 00-10.233 2.33A4.502 4.502 0 002.25 15z"/>
+          </svg>
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-white mb-3">Skynet</h1>
+        <p class="text-lg text-slate-300">Find out if you'll need an umbrella tomorrow</p>
+      </div>
+
+      <div class="bg-white/5 backdrop-blur-lg border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl">
+        <% if (error) { %>
+          <div class="mb-6 flex items-start gap-3 rounded-xl bg-red-500/10 border border-red-400/30 px-4 py-3 text-red-200" role="alert">
+            <svg class="w-5 h-5 shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.28 7.22a.75.75 0 00-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 101.06 1.06L10 11.06l1.72 1.72a.75.75 0 101.06-1.06L11.06 10l1.72-1.72a.75.75 0 00-1.06-1.06L10 8.94 8.28 7.22z" clip-rule="evenodd"/>
+            </svg>
+            <p class="text-sm sm:text-base"><%= error %></p>
+          </div>
+        <% } %>
+
+        <form action="/weather" method="POST" class="space-y-5">
+          <div>
+            <label for="location" class="block text-sm font-medium text-slate-300 mb-2">
+              Your location
+            </label>
+            <input
+              type="text"
+              id="location"
+              name="location"
+              value="<%= location %>"
+              placeholder="e.g. London, Tokyo, New York"
+              required
+              autocomplete="address-level2"
+              class="w-full rounded-xl bg-slate-800/60 border border-slate-600/50 px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition-shadow"
+            >
+          </div>
+          <button
+            type="submit"
+            class="w-full rounded-xl bg-sky-500 hover:bg-sky-400 active:bg-sky-600 text-white font-semibold py-3 px-6 transition-colors focus:outline-none focus:ring-2 focus:ring-sky-400 focus:ring-offset-2 focus:ring-offset-slate-900"
+          >
+            Check tomorrow's forecast
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <%- include('partials/footer') %>
+</main>
